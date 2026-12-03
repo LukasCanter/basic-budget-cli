@@ -14,7 +14,8 @@ def create_connection():
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             type TEXT,
             amount_cents INTEGER,
-            created_at TEXT DEFAULT CURRENT_TIMESTAMP
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            memo TEXT DEFAULT ''
         )
         """)
 
