@@ -29,7 +29,13 @@ def deposit(conn):
     except ValueError:
         print("Invalid amount. Enter a whole number of cents.")
         return
-    db.add_deposit(conn, amount)
+    
+    memo = input("Memo (optional): ").strip()
+    if memo:
+        db.add_deposit(conn, amount, memo)
+    else:
+        db.add_deposit(conn, amount)
+    
     print(f"Deposit added (+${(amount / 100):.2f})")
 
 def withdrawal(conn):
@@ -38,7 +44,13 @@ def withdrawal(conn):
     except ValueError:
         print("Invalid amount. Enter a whole number of cents.")
         return
-    db.add_withdrawal(conn, amount)
+
+    memo = input("Memo (optional): ").strip()
+    if memo:
+        db.add_withdrawal(conn, amount, memo)
+    else:
+        db.add_withdrawal(conn, amount)
+
     print(f"Withdrawal added (-${(amount / 100):.2f})")
 
 def purchase(conn):
@@ -47,7 +59,13 @@ def purchase(conn):
     except ValueError:
         print("Invalid amount. Enter a whole number of cents.")
         return
-    db.add_purchase(conn, amount)
+        
+    memo = input("Memo (optional): ").strip()
+    if memo:
+        db.add_purchase(conn, amount, memo)
+    else:
+        db.add_purchase(conn, amount)
+
     print(f"Purchase added (-${(amount / 100):.2f})")
 
 def balance(conn):
@@ -60,9 +78,9 @@ def balance(conn):
 
 def transactions(conn):
     for t in db.list_all_transactions(conn):
-        _, type, amount_cents, time = t
-        time = datetime.datetime.strptime(time, "%Y-%m-%d %H:%M:%S").strftime("%d/%m/%y | %I:%M%p")
-        print(f"{type.title()}: {'+' if type=='deposit' else '-'}${amount_cents/100:.2f} ({time})")
+        _, type, amount_cents, time, memo = t
+        time = datetime.datetime.strptime(time, "%Y-%m-%d %H:%M:%S").strftime("%d/%m/%y @ %I:%M%p")
+        print(f"{type.title()}: {'+' if type=='deposit' else '-'}${amount_cents/100:.2f} ({time}){f' -- {memo}' if memo else ''}")
     balance(conn)
 
 
